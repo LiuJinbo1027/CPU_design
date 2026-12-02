@@ -29,6 +29,9 @@ module byte_ram(
     );
     reg [31:0] mem [0:1023];
     wire [9:0] word_addr;
+    initial begin
+        $readmemh("data.mem", mem);
+    end
 
     assign word_addr = byte_addr[11:2];
     assign read_word = mem[word_addr];
